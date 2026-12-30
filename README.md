@@ -1,89 +1,77 @@
+<div align="center">
+
+<img src="docs/images/icon.png" width="96" alt="Spent app icon">
+
 # Spent
 
-A calm, simple spending tracker. Type what you spent, pick a category, done.
-It installs on iPhone and Android like a normal app, works offline, and keeps
-all your data on your phone.
+**The easiest budget app. Open it, type the number, get out.**<br>
+Spent adds it all up for you.
+
+### [Download for Android](https://github.com/tanvirahmedbil/budget-tracker/releases/latest/download/Spent.apk) &nbsp;|&nbsp; [Open on iPhone](https://brokebudget.netlify.app)
+
+Free. No account. No bank login. Works offline.
+
+<img src="docs/images/demo.gif" width="300" alt="Opening Spent, typing 450, tapping Save and leaving the app">
+
+</div>
+
+## Get the app
+
+| Your phone | Link | Scan with your phone |
+|---|---|---|
+| **Android** 7.0 or newer | [Download Spent.apk](https://github.com/tanvirahmedbil/budget-tracker/releases/latest/download/Spent.apk) (5 MB) | <img src="docs/images/qr-android.png" width="130" alt="QR code for the Android download"> |
+| **iPhone**, or any browser | [brokebudget.netlify.app](https://brokebudget.netlify.app) | <img src="docs/images/qr-web.png" width="130" alt="QR code for the web app"> |
+
+### Install on Android
+
+1. Tap **Download Spent.apk** on your phone and open the file.
+2. Android asks whether to allow installs from your browser. Allow it, then go back and tap **Install**.
+3. Open Spent.
+
+Android may show a warning because the app comes from GitHub and not from the Play Store.
+
+### Install on iPhone
+
+1. Open [brokebudget.netlify.app](https://brokebudget.netlify.app) in **Safari**.
+2. Tap **Share**, then **Add to Home Screen**.
+3. Open Spent from your Home Screen.
+
+For limit notifications, go to **Limits** and tap **Turn on**. This needs iOS 16.4 or newer.
 
 ## What it does
 
-- **Add** – amount, what it was for, a category. It's saved under today's date,
-  and you can tap **Today** to pick a different day.
-- **View** – your spending as clean tables. Filter by **Day, Week, Month, Year**
-  or a custom **Range**, and by category (e.g. *Therapy · October*). Switch
-  between **Categories**, **Days** and **Items**. Tap any entry to edit or delete it.
-- **Limits** – set a ceiling such as *Bike, 5,000 a month* or *Everything,
-  15,000 a week*. When a new entry pushes you over, you get a full-screen
-  **Over.** alert and a phone notification (if you turned notifications on).
-- **Setup** – currency, the day your week starts, your categories,
-  CSV/backup export, restore, and install help.
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><img src="docs/images/add.png" width="220" alt="Add screen with 450 typed in"><br><b>Add</b><br>Type the amount and save. Today's date is filled in and your last category is remembered.</td>
+<td width="50%" align="center" valign="top"><img src="docs/images/view.png" width="220" alt="December spending by category"><br><b>View</b><br>See the total by day, week, month, year or any dates you pick.</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="top"><img src="docs/images/filter.png" width="220" alt="Therapy spending in December"><br><b>Filter</b><br>Tap a category to see only that. You can also compare months.</td>
+<td width="50%" align="center" valign="top"><img src="docs/images/over.png" width="220" alt="Full-screen alert when a limit is passed"><br><b>Limits</b><br>Set a limit, and Spent tells you as soon as you go over it.</td>
+</tr>
+</table>
 
-No accounts, no servers, no AI — just simple filters.
+The amounts shown are sample data.
 
-## Deploy on Netlify
+You can rename, add or remove categories and change the currency in **Setup**.
 
-1. Push this repo to GitHub (already done if you're reading this there).
-2. In Netlify: **Add new site → Import an existing project → GitHub**, pick
-   this repo.
-3. Leave the build command empty. The publish directory is set to `public`
-   by `netlify.toml`.
-4. Deploy. Open the URL on your phone.
+## Questions
 
-(Or drag the `public` folder onto https://app.netlify.com/drop.)
+**Where is my data?**<br>
+On your phone only. Spent uploads nothing.
 
-## Install it on your phone
+**What if I change or lose my phone?**<br>
+Go to **Setup**, tap **Back up** and keep the file somewhere safe. On the new phone, tap **Restore from backup**. Uninstalling the app or clearing your browser's website data erases your entries, so back up first.
 
-- **iPhone** – open the site in **Safari** → **Share** → **Add to Home Screen**.
-  Open Spent from the Home Screen icon, go to **Limits → Turn on** to allow
-  notifications (needs iOS 16.4 or newer, and only works from the Home Screen app).
-- **Android** – open the site in **Chrome** → **⋮** → **Install app**
-  (or use **Setup → Install Spent**).
+**How do I update?**<br>
+On Android, download the APK again and install it over the old one. Your entries stay. On iPhone, the app fetches the update when you open it online and shows it the next time you open it.
 
-## Android app (APK)
+**Can I get my spending into Excel or Google Sheets?**<br>
+Yes. Go to **Setup** and tap **Download spreadsheet**.
 
-Every push that changes the app makes GitHub build a real Android app
-(`.github/workflows/android.yml`, using Capacitor). To install it:
+**Something isn't working.**<br>
+[Open an issue](https://github.com/tanvirahmedbil/budget-tracker/issues/new) and say which phone you use and what happened.
 
-1. On your Android phone, open the **Releases** page of this repo and
-   download **Spent.apk** from the newest release.
-2. Open the file and allow installing from your browser/files app when asked.
-3. Later builds install as updates on top and keep your data.
+---
 
-The app works offline, sends real Android notifications for limits, and shares
-CSV/backup files through the normal Android share sheet. Its data is separate
-from the website's, so use **Back up** on the website → **Restore** in the app
-to move it across.
-
-The app is signed with the key in `android-signing/` (a debug key), which is
-fine for installing on your own phones. Publishing to the Play Store will need
-a proper private release key.
-
-## Your data
-
-Everything is stored on the device in the browser's local storage — nothing is
-uploaded. Use **Setup → Back up** now and then; **Restore from backup** brings it
-back on a new phone. Clearing Safari/Chrome website data will erase it.
-
-## Run locally
-
-Any static file server works:
-
-```sh
-npx serve public
-```
-
-## Files
-
-```
-public/
-  index.html             the four screens
-  styles.css             all styling (light + dark mode)
-  app.js                 all logic
-  sw.js                  offline support + notifications
-  manifest.webmanifest   install info
-  fonts/                 Bricolage Grotesque (SIL OFL), self-hosted
-  icons/                 app icons
-netlify.toml             Netlify config
-```
-
-When you change files, bump `CACHE` in `public/sw.js` (and `VERSION` in
-`app.js`) so installed phones pick up the update.
+[All versions](https://github.com/tanvirahmedbil/budget-tracker/releases) &nbsp;|&nbsp; [For developers](docs/DEVELOPMENT.md)

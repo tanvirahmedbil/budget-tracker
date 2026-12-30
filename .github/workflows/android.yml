@@ -66,13 +66,22 @@ jobs:
           name: Spent-apk
           path: Spent.apk
 
+      - name: Read app version
+        id: app
+        run: echo "version=$(sed -n "s/^const VERSION = '\(.*\)';.*/\1/p" public/app.js)" >> "$GITHUB_OUTPUT"
+
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-v${{ github.run_number }}
-          name: Spent for Android (build ${{ github.run_number }})
+          name: Spent ${{ steps.app.outputs.version }} for Android
           body: |
-            Download **Spent.apk** below on your Android phone, open it, and allow installing from this source.
-            Built from ${{ github.sha }} on ${{ github.ref_name }}.
+            **Android:** download **Spent.apk** below, open it on your phone and tap Install. Android may ask you to allow installs from your browser. Needs Android 7.0 or newer.
+
+            **Updating?** Install it over the old version. Your entries stay.
+
+            **iPhone:** open https://brokebudget.netlify.app in Safari, tap Share, then Add to Home Screen.
+
+            <sub>Build ${{ github.run_number }} from ${{ github.sha }}</sub>
           files: Spent.apk
           make_latest: true
