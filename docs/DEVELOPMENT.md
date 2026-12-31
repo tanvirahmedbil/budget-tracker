@@ -32,9 +32,9 @@ Entries are kept in the browser's local storage on the device.
 
 1. Bump `VERSION` in `public/app.js` and `CACHE` in `public/sw.js`, so installed
    phones pick up the change.
-2. Push. Netlify redeploys the web app, and
-   `.github/workflows/android.yml` builds `Spent.apk` and publishes it as the
-   latest release.
+2. Push to `main`. `.github/workflows/android.yml` builds and signs `Spent.apk` and
+   publishes it as the latest release. Netlify redeploys the web app when its
+   production branch (set in Netlify) is pushed.
 
 A push that only touches documentation does not create a release.
 

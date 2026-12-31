@@ -4,7 +4,7 @@ name: Android APK
 # Spent.apk as a GitHub Release you can download on your phone.
 on:
   push:
-    branches: [main, claude/amazing-franklin-w8as1h]
+    branches: [main]
     paths:
       - 'public/**'
       - 'assets/**'
