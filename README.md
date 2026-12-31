@@ -19,7 +19,7 @@ Free. No account. No bank login. Works offline.
 
 | Your phone | Link | Scan with your phone |
 |---|---|---|
-| **Android** 7.0 or newer | [Download Spent.apk](https://github.com/tanvirahmedbil/budget-tracker/releases/latest/download/Spent.apk) (5 MB) | <img src="docs/images/qr-android.png" width="130" alt="QR code for the Android download"> |
+| **Android** 7.0 or newer | [Download Spent.apk](https://github.com/tanvirahmedbil/budget-tracker/releases/latest/download/Spent.apk) (4 MB) | <img src="docs/images/qr-android.png" width="130" alt="QR code for the Android download"> |
 | **iPhone**, or any browser | [brokebudget.netlify.app](https://brokebudget.netlify.app) | <img src="docs/images/qr-web.png" width="130" alt="QR code for the web app"> |
 
 ### Install on Android
