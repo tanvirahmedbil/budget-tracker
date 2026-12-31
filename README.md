@@ -64,7 +64,7 @@ On your phone only. Spent uploads nothing.
 Go to **Setup**, tap **Back up** and keep the file somewhere safe. On the new phone, tap **Restore from backup**. Uninstalling the app or clearing your browser's website data erases your entries, so back up first.
 
 **How do I update?**<br>
-On Android, download the APK again and install it over the old one. Your entries stay. On iPhone, the app fetches the update when you open it online and shows it the next time you open it.
+On Android, download the APK again and install it over the old one. Your entries stay. If you have version 1.2.1 or older, back up first, uninstall it, install the new one and restore. You only need to do that once. Your version is at the bottom of **Setup**. On iPhone, the app fetches the update when you open it online and shows it the next time you open it.
 
 **Can I get my spending into Excel or Google Sheets?**<br>
 Yes. Go to **Setup** and tap **Download spreadsheet**.

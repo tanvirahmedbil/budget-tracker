@@ -45,6 +45,12 @@ the build command empty. `netlify.toml` sets the publish directory to `public`.
 
 ## Android signing
 
-The APK is signed with the debug key in `android-signing/`, so each build installs
-as an update over the last one. That key is public. A Play Store release needs a
-private release key.
+The release key is stored only in the `ANDROID_SIGNING_KEY` repository secret
+(**Settings**, **Secrets and variables**, **Actions**) and in the owner's own
+backup. `scripts/sign-apk.sh` signs the APK with it and refuses any other key.
+
+If the secret is missing, the workflow still builds the app but publishes nothing.
+If the key is lost, phones can no longer update: every user would have to uninstall
+and restore from a backup.
+
+Releases up to 1.2.1 used a public debug key, so they cannot be updated in place.

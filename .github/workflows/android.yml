@@ -10,16 +10,18 @@ on:
       - 'assets/**'
       - 'capacitor.config.json'
       - 'package.json'
-      - 'android-signing/**'
+      - 'scripts/sign-apk.sh'
       - '.github/workflows/android.yml'
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.app.outputs.version }}
     steps:
       - uses: actions/checkout@v4
 
@@ -47,38 +49,61 @@ jobs:
           sed -i "s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
           grep -n "versionCode\|versionName" android/app/build.gradle
 
-      # Same signing key every build, so new versions install as updates
-      # (keeping your data) instead of needing an uninstall.
-      - name: Use stable signing key
-        run: |
-          mkdir -p ~/.android
-          cp android-signing/debug.keystore ~/.android/debug.keystore
-
       - name: Build APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../Spent.apk
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Spent-apk
-          path: Spent.apk
+          ./gradlew assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release-unsigned.apk ../unsigned.apk
 
       - name: Read app version
         id: app
         run: echo "version=$(sed -n "s/^const VERSION = '\(.*\)';.*/\1/p" public/app.js)" >> "$GITHUB_OUTPUT"
 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-apk
+          path: unsigned.apk
+
+  # The signing key is only visible here, away from npm and Gradle dependencies.
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      HAS_KEY: ${{ secrets.ANDROID_SIGNING_KEY != '' }}
+    steps:
+      - name: Check for the signing key
+        if: env.HAS_KEY != 'true'
+        run: echo "::warning::No release published. Add the ANDROID_SIGNING_KEY secret, then run this again."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_KEY == 'true'
+
+      - uses: actions/download-artifact@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          name: unsigned-apk
+
+      - name: Sign
+        if: env.HAS_KEY == 'true'
+        env:
+          ANDROID_SIGNING_KEY: ${{ secrets.ANDROID_SIGNING_KEY }}
+        run: scripts/sign-apk.sh unsigned.apk Spent.apk
+
       - name: Publish release
+        if: env.HAS_KEY == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-v${{ github.run_number }}
-          name: Spent ${{ steps.app.outputs.version }} for Android
+          name: Spent ${{ needs.build.outputs.version }} for Android
           body: |
             **Android:** download **Spent.apk** below, open it on your phone and tap Install. Android may ask you to allow installs from your browser. Needs Android 7.0 or newer.
 
-            **Updating?** Install it over the old version. Your entries stay.
+            **Updating from 1.2.2 or newer?** Install it over the old version. Your entries stay.
+
+            **Updating from 1.2.1 or older?** Android will not install this over the old app. In the old app, tap **Setup**, then **Back up**, and check that the file is saved. Then uninstall it, install this one, and tap **Restore from backup**. You only need to do this once.
 
             **iPhone:** open https://brokebudget.netlify.app in Safari, tap Share, then Add to Home Screen.
 
